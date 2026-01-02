@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS Master | Play Now</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center font-sans p-4">
+
+    <div class="max-w-2xl w-full p-6 text-center">
+        <h1 class="text-5xl md:text-6xl font-black mb-12 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+            ROCK PAPER SCISSORS
+        </h1>
+
+        <div class="flex justify-between items-center bg-slate-800 p-8 rounded-3xl border-2 border-slate-700 mb-12 shadow-2xl">
+            <div class="text-left">
+                <p class="text-sm uppercase tracking-[0.2em] text-slate-400 font-bold mb-2">Live Score</p>
+                <div class="flex gap-8 mt-1">
+                    <div>
+                        <span class="block text-5xl font-black text-cyan-400" id="player-score">0</span>
+                        <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">You</span>
+                    </div>
+                    <div class="border-l border-slate-700 h-12 self-center"></div>
+                    <div>
+                        <span class="block text-5xl font-black text-rose-500" id="cpu-score">0</span>
+                        <span class="text-xs uppercase font-bold text-slate-500 tracking-widest">CPU</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="resetGame()" class="text-slate-500 hover:text-white transition-all hover:rotate-180 duration-500">
+                <i class="fa-solid fa-rotate-right text-3xl"></i>
+            </button>
+        </div>
+
+        <div class="h-64 flex flex-col items-center justify-center mb-12">
+            <div id="game-status" class="text-3xl font-bold text-slate-400 mb-8 italic">Choose your weapon</div>
+            <div id="result-visual" class="flex items-center justify-center gap-12 opacity-0 transition-all duration-300 scale-110">
+                <div class="text-center">
+                    <div id="p-choice-icon" class="text-7xl mb-4 text-cyan-400 drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]"></div>
+                    <span class="text-sm uppercase font-bold text-slate-500">Player</span>
+                </div>
+                <div class="text-4xl font-black text-slate-700">VS</div>
+                <div class="text-center">
+                    <div id="c-choice-icon" class="text-7xl mb-4 text-rose-500 drop-shadow-[0_0_15px_rgba(244,63,94,0.4)]"></div>
+                    <span class="text-sm uppercase font-bold text-slate-500">CPU</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+            <button onclick="play('rock')" class="group bg-slate-800 p-8 rounded-3xl border-b-[6px] border-slate-700 hover:border-cyan-500 hover:-translate-y-2 active:translate-y-1 transition-all">
+                <i class="fa-solid fa-hand-back-fist text-5xl group-hover:scale-125 transition-transform text-slate-200"></i>
+                <span class="block mt-4 text-sm font-black uppercase tracking-widest text-slate-400">Rock</span>
+            </button>
+
+            <button onclick="play('paper')" class="group bg-slate-800 p-8 rounded-3xl border-b-[6px] border-slate-700 hover:border-cyan-500 hover:-translate-y-2 active:translate-y-1 transition-all">
+                <i class="fa-solid fa-hand text-5xl group-hover:scale-125 transition-transform text-slate-200"></i>
+                <span class="block mt-4 text-sm font-black uppercase tracking-widest text-slate-400">Paper</span>
+            </button>
+
+            <button onclick="play('scissors')" class="group bg-slate-800 p-8 rounded-3xl border-b-[6px] border-slate-700 hover:border-cyan-500 hover:-translate-y-2 active:translate-y-1 transition-all">
+                <i class="fa-solid fa-hand-scissors text-5xl group-hover:scale-125 transition-transform text-slate-200"></i>
+                <span class="block mt-4 text-sm font-black uppercase tracking-widest text-slate-400">Scissors</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let playerScore = 0;
+        let cpuScore = 0;
+
+        const icons = {
+            rock: 'fa-hand-back-fist',
+            paper: 'fa-hand',
+            scissors: 'fa-hand-scissors'
+        };
+
+        function play(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const cpuChoice = choices[Math.floor(Math.random() * 3)];
+            
+            const visual = document.getElementById('result-visual');
+            const status = document.getElementById('game-status');
+            const pIcon = document.getElementById('p-choice-icon');
+            const cIcon = document.getElementById('c-choice-icon');
+
+            visual.classList.remove('opacity-0');
+            pIcon.innerHTML = `<i class="fa-solid ${icons[playerChoice]}"></i>`;
+            cIcon.innerHTML = `<i class="fa-solid ${icons[cpuChoice]}"></i>`;
+
+            if (playerChoice === cpuChoice) {
+                status.innerText = "IT'S A DRAW!";
+                status.className = "text-3xl font-black text-slate-400 mb-8 tracking-widest uppercase";
+            } else if (
+                (playerChoice === 'rock' && cpuChoice === 'scissors') ||
+                (playerChoice === 'paper' && cpuChoice === 'rock') ||
+                (playerChoice === 'scissors' && cpuChoice === 'paper')
+            ) {
+                status.innerText = "YOU WIN!";
+                status.className = "text-4xl font-black text-cyan-400 mb-8 tracking-[0.2em] drop-shadow-sm";
+                playerScore++;
+                document.getElementById('player-score').innerText = playerScore;
+            } else {
+                status.innerText = "CPU WINS!";
+                status.className = "text-4xl font-black text-rose-500 mb-8 tracking-[0.2em] drop-shadow-sm";
+                cpuScore++;
+                document.getElementById('cpu-score').innerText = cpuScore;
+            }
+        }
+
+        function resetGame() {
+            playerScore = 0;
+            cpuScore = 0;
+            document.getElementById('player-score').innerText = '0';
+            document.getElementById('cpu-score').innerText = '0';
+            document.getElementById('game-status').innerText = "Choose your weapon";
+            document.getElementById('game-status').className = "text-3xl font-bold text-slate-400 mb-8 italic";
+            document.getElementById('result-visual').classList.add('opacity-0');
+        }
+    </script>
+</body>
+</html>
